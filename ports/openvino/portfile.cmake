@@ -2,7 +2,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO openvinotoolkit/openvino
     REF "${VERSION}"
-    SHA512 63348d4b58c0021e077d4650ea701ec703c045382930647959bf8b6001a0a4252d9844692cb4b4d5c4c4dfca079c89dd079437bb34814ceff2308ea4018ac4ee
+    SHA512 99d387e7237fbabcdfa122c80cac6cb67862ed45ee02162b72852d4d55a39a65d36a06363ece2a0e003a86746b8571d0ec520aadc7f41aec827772c8eef61075
     HEAD_REF master
     PATCHES
         # avoids massive debug object files
@@ -40,10 +40,18 @@ if(ENABLE_INTEL_GPU)
     vcpkg_from_github(
         OUT_SOURCE_PATH DEP_SOURCE_PATH
         REPO oneapi-src/oneDNN
-        REF v3.13
-        SHA512 e2dc1a17252bff470c1dce2ef675d77308255ad3c9d40c3e77bcc3f560a2d1617f0878e5dec22a5012c31fb75809c0483a2cd8eefd5b9f2a2549a5afecf9135c
+        REF 6038ce6eadf35b5ffe268bd7017de4b149625147
+        SHA512 7aaa3985382f016684773942ee372cf36e5a2062827912d28a9b7dccc44087d9c2ffebae403ecc47e522a5acba0e98bc998fac60baab79399f6dece7a4667df6
     )
     file(COPY "${DEP_SOURCE_PATH}/" DESTINATION "${SOURCE_PATH}/src/plugins/intel_gpu/thirdparty/onednn_gpu")
+
+    vcpkg_from_github(
+        OUT_SOURCE_PATH DEP_SOURCE_PATH
+        REPO libxsmm/TernOCL
+        REF 43ce83e1cdec77ecf83bf5680b1d4393d1b1e7e6
+        SHA512 71f5db9209a9290bd4c5838b565178c690ded5e76e292e605b2de88e8bfb6916b1524cfda334afafd1882acb1aae3215d217f5e505b4b4dc342c455cc20ed45e
+    )
+    file(COPY "${DEP_SOURCE_PATH}/" DESTINATION "${SOURCE_PATH}/src/plugins/intel_gpu/thirdparty/TernOCL")
 
     list(APPEND FEATURE_OPTIONS
         "-DENABLE_SYSTEM_OPENCL=ON"
@@ -54,8 +62,8 @@ if(ENABLE_INTEL_CPU)
     vcpkg_from_github(
         OUT_SOURCE_PATH DEP_SOURCE_PATH
         REPO openvinotoolkit/oneDNN
-        REF 1289c3b65dd6a119a5ed12a816517d9c3a21d81b
-        SHA512 134edf0b33797c4d97aaf8e3bf5bdb8f9f8607fd6716392712148054f8dcedfef31aa775e0d3e3895d68a5c43e377e7a54cd1d27111d47a4d23d9b6e25a2d862
+        REF 12bc410b707814ea1e9082094cb2e930c9e6c319
+        SHA512 96f6f16b86b49637204a51ec31c7f8ba81fd660d5b260caab04cac886b8cfb70a8ada754b189399d5db20b0b99874e5624d339a292f2cf960c773cc578d7b143
     )
     file(COPY "${DEP_SOURCE_PATH}/" DESTINATION "${SOURCE_PATH}/src/plugins/intel_cpu/thirdparty/onednn")
 
@@ -83,8 +91,8 @@ if(ENABLE_INTEL_CPU)
         vcpkg_from_github(
             OUT_SOURCE_PATH DEP_SOURCE_PATH
             REPO ARM-software/ComputeLibrary
-            REF v53.1.0
-            SHA512 6f49f1a66d8242d73d2f736668ea7156a2564d47b1eb8dc106095ec0f0b662873f65f8e3e47bdbfb769f273d9d7707d253ab3eba95b2830eb0ddbc80f657f718
+            REF ff4646a9683aa80f74527e8d7ee3b42061040505
+            SHA512 def26084185c4c13b93744579c2ea7164f591617691e424955cf528a862558926a4af58d549e35e6bbe81f016e2c143fccb53b61a94203b6e62b811002e60eb3
         )
         file(COPY "${DEP_SOURCE_PATH}/" DESTINATION "${SOURCE_PATH}/src/plugins/intel_cpu/thirdparty/ComputeLibrary")
 
